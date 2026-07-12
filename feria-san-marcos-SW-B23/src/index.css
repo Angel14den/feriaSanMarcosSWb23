@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-xs: 30rem;
+
+  --color-ink-950: #0b1220;
+  --color-ink-900: #131b2e;
+  --color-ink-850: #182238;
+  --color-ink-800: #1e2a44;
+  --color-ink-700: #1c2740;
+  --color-ink-600: #2a3757;
+  --color-ink-500: #3e4e75;
+
+  --color-fog-300: #9aa7c7;
+  --color-fog-200: #c4cde3;
+  --color-fog-100: #e7ebf6;
+
+  --color-cyan-400: #4fd8e8;
+  --color-cyan-300: #8ce8f0;
+
+  --color-amber-400: #f0a954;
+  --color-amber-300: #f5c285;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #131b2e;
+}
+
+.bg-grid {
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% 0%, rgba(79, 216, 232, 0.1), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 85% 30%, rgba(240, 169, 84, 0.08), transparent 60%);
+  background-color: #131b2e;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(79, 216, 232, 0.35);
+  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.55);
+}
+
+.banner-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.banner-wrap img {
+  transition: transform 0.6s ease;
+}
+
+.card:hover .banner-wrap img {
+  transform: scale(1.06);
+}
+
+.logo-chip {
+  background: #0f1729;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.stamp {
+  font-family: "JetBrains Mono", monospace;
+  letter-spacing: 0.14em;
+}
+
+.nav-arrow {
+  background: rgba(15, 23, 41, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.nav-arrow:hover {
+  border-color: rgba(79, 216, 232, 0.5);
+  background: rgba(15, 23, 41, 0.9);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.nav-arrow:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+::selection {
+  background: rgba(79, 216, 232, 0.35);
+}

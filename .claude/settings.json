@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p c:/Users/migue/OneDrive/Desktop/feriaSanMarcosSWb23/feria-san-marcos-SW-B23/public/img)",
+      "Bash(cp c:/Users/migue/OneDrive/Desktop/feriaSanMarcosSWb23/img/* c:/Users/migue/OneDrive/Desktop/feriaSanMarcosSWb23/feria-san-marcos-SW-B23/public/img/)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(chromium-cli --help)"
+    ]
+  }
+}
