@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feria de Proyectos de Software · Ingeniería de Software</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: {
+                            950: '#0B1220',
+                            900: '#131B2E',
+                            850: '#182238',
+                            800: '#1E2A44',
+                            700: '#1C2740',
+                            600: '#2A3757',
+                            500: '#3E4E75',
+                        },
+                        fog: {
+                            300: '#9AA7C7',
+                            200: '#C4CDE3',
+                            100: '#E7EBF6',
+                        },
+                        cyan: {
+                            400: '#4FD8E8',
+                            300: '#8CE8F0',
+                        },
+                        amber: {
+                            400: '#F0A954',
+                            300: '#F5C285',
+                        },
+                    },
+                    fontFamily: {
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #131B2E;
+        }
+
+        .bg-grid {
+            background-image:
+                radial-gradient(ellipse 900px 500px at 15% 0%, rgba(79, 216, 232, 0.10), transparent 60%),
+                radial-gradient(ellipse 700px 500px at 85% 30%, rgba(240, 169, 84, 0.08), transparent 60%);
+            background-color: #131B2E;
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 0 1px rgba(79, 216, 232, 0.15), 0 20px 60px -20px rgba(79, 216, 232, 0.25);
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.00));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(79, 216, 232, 0.35);
+            box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.55);
+        }
+
+        .banner-wrap {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-wrap img {
+            transition: transform .6s ease;
+        }
+
+        .card:hover .banner-wrap img {
+            transform: scale(1.06);
+        }
+
+        .logo-chip {
+            background: #0F1729;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .stamp {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 0.14em;
+        }
+
+        .divider-fade {
+            background: linear-gradient(90deg, transparent, rgba(79, 216, 232, 0.5), transparent);
+            height: 1px;
+        }
+
+        .carousel-track {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-snap-type: x mandatory;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-card {
+            scroll-snap-align: start;
+            flex: 0 0 auto;
+        }
+
+        .nav-arrow {
+            background: rgba(15, 23, 41, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(6px);
+            transition: border-color .2s ease, background .2s ease, transform .2s ease;
+        }
+
+        .nav-arrow:hover {
+            border-color: rgba(79, 216, 232, 0.5);
+            background: rgba(15, 23, 41, 0.9);
+        }
+
+        .nav-arrow:active {
+            transform: scale(0.94);
+        }
+
+        ::selection {
+            background: rgba(79, 216, 232, 0.35);
+        }
+    </style>
+</head>
+
+<body id="top" class="bg-ink-900 text-fog-100 font-body antialiased">
+
+    <!-- ============ NAV ============ -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-ink-900/80 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
+            <a href="#top" class="font-display font-semibold text-fog-100 tracking-tight text-lg">
+                Feria<span class="text-cyan-400">.SW</span>
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm text-fog-300">
+                <a href="#destacados" class="hover:text-cyan-300 transition-colors">Desarrollo</a>
+                <a href="#ux" class="hover:text-amber-300 transition-colors">Experiencia de Usuario</a>
+            </nav>
+            <span class="stamp text-[11px] text-fog-300/70 border border-white/10 rounded-full px-3 py-1">10
+                PROYECTOS</span>
+        </div>
+    </header>
+
+    <!-- ============ SECCIÓN 1: DESTACADOS ============ -->
+    <section id="destacados" class="relative py-16 md:py-20">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+                <div>
+                    <span class="stamp text-xs text-cyan-300">SECCIÓN 01</span>
+                    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-2 tracking-tight">
+                        Proyectos Destacados de Desarrollo
+                    </h2>
+                </div>
+                <p class="text-fog-300 text-sm max-w-md">
+                    Soluciones de software integrales: desde inteligencia artificial y
+                    gestión de datos hasta plataformas comunitarias y sistemas
+                    administrativos completos.
+                </p>
+            </div>
+
+            <div class="flex justify-end gap-3 mb-5">
+                <button onclick="scrollCarousel('carousel-dev', -1)" aria-label="Anterior"
+                    class="nav-arrow w-10 h-10 rounded-full flex items-center justify-center text-fog-100 text-lg">‹</button>
+                <button onclick="scrollCarousel('carousel-dev', 1)" aria-label="Siguiente"
+                    class="nav-arrow w-10 h-10 rounded-full flex items-center justify-center text-fog-100 text-lg">›</button>
+            </div>
+
+            <div id="carousel-dev" class="carousel-track flex gap-7 overflow-x-auto pb-4 -mx-6 px-6 md:-mx-10 md:px-10">
+
+                <!-- Puntualo -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-puntualo.jpg" alt="Banner Puntualo" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-puntualo.png" alt="Logo Puntualo"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Puntúalo</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Plataforma web remasterizada para calificar profesores
+                            universitarios con datos impulsados por IA. Incluye diseño de
+                            interfaces en Figma, documentación técnica y estrategia de
+                            monetización.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-cyan-300 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-3 py-1">
+                                IA &amp; WEB
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Arcast -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-arcast.jpg" alt="Banner Arcast" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-arcast.jpg" alt="Logo Arcast"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Arcast</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Plataforma peruana de streaming multimedia de películas y
+                            series, potenciada por inteligencia artificial para ofrecer
+                            recomendaciones personalizadas según los gustos del usuario.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-cyan-300 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-3 py-1">
+                                IA &amp; STREAMING
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Filmate -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-filmate.png" alt="Banner Filmate" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-filmate.png" alt="Logo Filmate"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Filmate</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Plataforma cinematográfica integral que unifica cartelera
+                            comercial, venta digital de entradas y confitería, además de
+                            una red social para cinéfilos con motor de recomendación.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-cyan-300 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-3 py-1">
+                                REDES &amp; ENTRETENIMIENTO
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Emprendas -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-emprendas.png" alt="Banner Emprendas" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-emprendas.png" alt="Logo Emprendas"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Emprendas</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Aplicación de gestión para pequeños negocios: ventas, pedidos,
+                            cobros pendientes, clientes y entregas centralizados en un
+                            solo panel, en tiempo real y fácil de usar.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-cyan-300 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-3 py-1">
+                                GESTIÓN &amp; NEGOCIOS
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- AulaTech -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-aulatech.jpg" alt="Banner AulaTech" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-aulatech.jpg" alt="Logo AulaTech"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">AulaTech</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Plataforma de gestión escolar y aula virtual para colegios en
+                            el Perú. Unifica administradores, docentes, alumnos y padres
+                            con módulos de calificaciones, asistencia y pagos.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-cyan-300 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-3 py-1">
+                                EDTECH &amp; GESTIÓN
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Patitas Sanas -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-patitassanas.jpg" alt="Banner Patitas Sanas"
+                            class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-patitassanas.jpg" alt="Logo Patitas Sanas"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Patitas Sanas</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Sistema de gestión para clínicas veterinarias: recepción,
+                            triaje, consultas, historial clínico, citas con recordatorios
+                            automáticos, flujo de caja y reportes por rol.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-cyan-300 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-3 py-1">
+                                GESTIÓN &amp; SALUD
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Fresh Coffee -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-freshcoffee.jpg" alt="Banner Fresh Coffee"
+                            class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-freshcoffee.jpg" alt="Logo Fresh Coffee"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Fresh Coffee</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Sistema completo de gestión de restaurante con panel de
+                            administración, quiosco de autoservicio para pedidos y
+                            pantalla de cocina en tiempo real.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-cyan-300 border border-cyan-400/30 bg-cyan-400/5 rounded-full px-3 py-1">
+                                GESTIÓN &amp; RESTAURANTES
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SECCIÓN 2: UX ============ -->
+    <section id="ux" class="relative py-20 md:py-28 border-t border-white/5 bg-ink-950/60">
+        <div class="max-w-7xl mx-auto px-6 md:px-10">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10">
+                <div>
+                    <span class="stamp text-xs text-amber-300">SECCIÓN 02</span>
+                    <h2 class="font-display font-semibold text-3xl md:text-4xl mt-2 tracking-tight">
+                        Proyectos de Experiencia de Usuario
+                        <span class="block text-fog-300 text-lg font-body font-normal mt-2">Curso de UX</span>
+                    </h2>
+                </div>
+                <p class="text-fog-300 text-sm max-w-md">
+                    Proyectos con enfoque integral en diseño centrado en el usuario,
+                    aplicados al caso de reserva de clases en gimnasios: investigación,
+                    flujos, interfaces y validación con usuarios reales.
+                </p>
+            </div>
+
+            <div class="flex justify-end gap-3 mb-5">
+                <button onclick="scrollCarousel('carousel-ux', -1)" aria-label="Anterior"
+                    class="nav-arrow w-10 h-10 rounded-full flex items-center justify-center text-fog-100 text-lg">‹</button>
+                <button onclick="scrollCarousel('carousel-ux', 1)" aria-label="Siguiente"
+                    class="nav-arrow w-10 h-10 rounded-full flex items-center justify-center text-fog-100 text-lg">›</button>
+            </div>
+
+            <div id="carousel-ux" class="carousel-track flex gap-7 overflow-x-auto pb-4 -mx-6 px-6 md:-mx-10 md:px-10">
+
+                <!-- Movi -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-movi.jpg" alt="Banner Movi" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-movi.png" alt="Logo Movi"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Movi</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Aplicación web universitaria para gestionar, programar y
+                            reservar clases o espacios académicos. Evaluada bajo las 10
+                            heurísticas de Nielsen, criterios WCAG 2.2, Lighthouse y axe
+                            DevTools, con fuerte enfoque en usabilidad y accesibilidad.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-amber-300 border border-amber-400/30 bg-amber-400/5 rounded-full px-3 py-1">
+                                DISEÑO UX
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Myku Gym -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-mykugym.png" alt="Banner Myku Gym" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-mykugym.png" alt="Logo Myku Gym"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">Myku Gym</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Conecta instructores y alumnos de fitness y baile en un solo
+                            flujo sin fricción: elegir horario, escoger espacio en el
+                            salón, pagar con Mercado Pago y confirmar por WhatsApp, todo
+                            en menos de un minuto y sin necesidad de crear una cuenta.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-amber-300 border border-amber-400/30 bg-amber-400/5 rounded-full px-3 py-1">
+                                DISEÑO UX
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- JM.Gym Go -->
+                <article
+                    class="carousel-card card rounded-2xl overflow-hidden flex flex-col w-[82%] xs:w-[70%] sm:w-[340px]">
+                    <div class="banner-wrap h-40">
+                        <img src="./img/banner-jmgymgo.jpg" alt="Banner JM.Gym Go" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent">
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col gap-4 flex-1">
+                        <div class="flex items-center gap-3 -mt-14 relative z-10">
+                            <div
+                                class="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+                                <img src="./img/logo-jmgymgo.jpg" alt="Logo JM.Gym Go"
+                                    class="w-full h-full object-contain p-1.5">
+                            </div>
+                            <h3 class="font-display font-semibold text-xl mt-14">JM.Gym Go</h3>
+                        </div>
+                        <p class="text-fog-300 text-sm leading-relaxed flex-1">
+                            Sistema web de reservas de clases deportivas, desarrollado a
+                            partir del caso de estudio de JM Gym. Moderniza la inscripción
+                            a clases para los clientes y entrega al personal
+                            administrativo herramientas para gestionar horarios, cupos e
+                            instructores de forma eficiente.
+                        </p>
+                        <div>
+                            <span
+                                class="stamp text-[11px] text-amber-300 border border-amber-400/30 bg-amber-400/5 rounded-full px-3 py-1">
+                                DISEÑO UX
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="border-t border-white/5 py-10">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-fog-300/70 text-sm">Feria de Proyectos de Software · Ingeniería de Software · 2026</p>
+            <p class="stamp text-[11px] text-fog-300/50">10 EQUIPOS · LIDERADO POR DRA. ANITA MARLENE REYES HUAMÁN</p>
+        </div>
+    </footer>
+
+    <script>
+        function scrollCarousel(id, direction) {
+            const track = document.getElementById(id);
+            if (!track) return;
+            const card = track.querySelector('.carousel-card');
+            const gap = 28; // gap-7
+            const step = card ? card.getBoundingClientRect().width + gap : 340;
+            track.scrollBy({ left: step * direction, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+
+</html>
