@@ -5,7 +5,21 @@
       "Bash(cp c:/Users/migue/OneDrive/Desktop/feriaSanMarcosSWb23/img/* c:/Users/migue/OneDrive/Desktop/feriaSanMarcosSWb23/feria-san-marcos-SW-B23/public/img/)",
       "Skill(run)",
       "Skill(run:*)",
-      "Bash(chromium-cli --help)"
+      "Bash(chromium-cli --help)",
+      "Bash(command -v chromium-cli)",
+      "Bash(command -v npx)",
+      "Bash(npx --yes playwright --version)",
+      "Bash(npx playwright *)",
+      "Bash(mkdir -p /tmp/pw-check)",
+      "Read(//tmp/**)",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node check.js)",
+      "Bash(cp /c/tmp/pw-check/check.js /tmp/pw-check/check.js)",
+      "Bash(cp /c/tmp/pw-check/check2.js /tmp/pw-check/check2.js)",
+      "Bash(node check2.js)",
+      "Bash(cp /c/tmp/pw-check/check3.js /tmp/pw-check/check3.js)",
+      "Bash(node check3.js)"
     ]
   }
 }

@@ -15,7 +15,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       data-carousel-card
       className="card h-full rounded-2xl overflow-hidden flex flex-col"
     >
-      <div className="banner-wrap h-40">
+      <div className="banner-wrap h-32 sm:h-36 md:h-40">
         <img
           src={project.banner}
           alt={`Banner ${project.name}`}
@@ -24,9 +24,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-ink-900/90 via-ink-900/10 to-transparent" />
       </div>
-      <div className="p-6 flex flex-col gap-4 flex-1">
-        <div className="flex items-center gap-3 -mt-14 relative z-10">
-          <div className="logo-chip w-14 h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
+      <div className="p-4 sm:p-5 md:p-6 flex flex-col gap-3 sm:gap-4 flex-1">
+        <div className="flex items-center gap-3 -mt-12 sm:-mt-14 relative z-10">
+          <div className="logo-chip w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden flex items-center justify-center shrink-0">
             <img
               src={project.logo}
               alt={`Logo ${project.name}`}
@@ -34,7 +34,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               draggable={false}
             />
           </div>
-          <h3 className="font-display font-semibold text-xl mt-14">{project.name}</h3>
+          <h3 className="font-display font-semibold text-lg sm:text-xl mt-12 sm:mt-14">
+            {project.name}
+          </h3>
         </div>
         <p className="text-fog-300 text-sm leading-relaxed flex-1">{project.description}</p>
         <div>
