@@ -148,18 +148,51 @@
 
     <!-- ============ NAV ============ -->
     <header class="sticky top-0 z-50 backdrop-blur-md bg-ink-900/80 border-b border-white/5">
-        <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between">
-            <a href="#top" class="font-display font-semibold text-fog-100 tracking-tight text-lg">
-                Feria<span class="text-cyan-400">.SW</span>
+        <div class="max-w-7xl mx-auto px-6 md:px-10 h-16 flex items-center justify-between gap-4">
+            <a href="#top" class="flex items-center gap-3 shrink-0">
+                <span class="font-display font-semibold text-fog-100 tracking-tight text-lg">
+                    Feria<span class="text-cyan-400">.SW</span>
+                </span>
+                <span class="hidden lg:block h-8 w-px bg-white/10"></span>
+                <span class="hidden lg:block text-[11px] leading-tight text-fog-300">
+                    Facultad de Ingeniería de Sistemas e Informática
+                    <span class="block text-cyan-300/80 font-medium">UNMSM</span>
+                </span>
             </a>
-            <nav class="hidden md:flex items-center gap-8 text-sm text-fog-300">
-                <a href="#destacados" class="hover:text-cyan-300 transition-colors">Desarrollo</a>
+            <nav class="hidden md:flex items-center gap-6 text-sm text-fog-300">
+                <a href="#destacados" class="hover:text-cyan-300 transition-colors">Gestión de Configuración de Software</a>
                 <a href="#ux" class="hover:text-amber-300 transition-colors">Experiencia de Usuario</a>
             </nav>
-            <span class="stamp text-[11px] text-fog-300/70 border border-white/10 rounded-full px-3 py-1">10
+            <span class="stamp text-[11px] text-fog-300/70 border border-white/10 rounded-full px-3 py-1 shrink-0">10
                 PROYECTOS</span>
         </div>
     </header>
+
+    <!-- ============ HERO / INTRO ============ -->
+    <section class="relative border-b border-white/5 bg-grid">
+        <div class="max-w-7xl mx-auto px-6 md:px-10 py-14 md:py-20">
+            <span class="stamp text-xs text-cyan-300">FERIA DE PROYECTOS DE SOFTWARE · 2026</span>
+            <h1 class="font-display font-semibold text-3xl md:text-5xl mt-4 tracking-tight leading-tight">
+                Facultad de Ingeniería de Sistemas<br class="hidden md:block"> e Informática
+                <span class="text-cyan-400">· UNMSM</span>
+            </h1>
+            <p class="text-fog-300 text-base md:text-lg mt-4 max-w-2xl">
+                Escuela Profesional de Ingeniería de Software. Proyectos desarrollados en los
+                cursos de <span class="text-fog-100">Gestión de Configuración de Software</span> y
+                <span class="text-fog-100">Experiencia de Usuario</span>.
+            </p>
+            <div class="mt-8 inline-flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3">
+                <div class="w-10 h-10 rounded-full bg-cyan-400/10 border border-cyan-400/30 flex items-center justify-center shrink-0">
+                    <span class="font-display font-semibold text-cyan-300">MR</span>
+                </div>
+                <div class="leading-tight">
+                    <p class="stamp text-[10px] text-fog-300/70">DOCENTE</p>
+                    <p class="text-fog-100 font-medium text-sm">Dra. Marlene Reyes</p>
+                    <p class="text-fog-300 text-xs">EP Ingeniería de Software</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <!-- ============ SECCIÓN 1: DESTACADOS ============ -->
     <section id="destacados" class="relative py-16 md:py-20">
